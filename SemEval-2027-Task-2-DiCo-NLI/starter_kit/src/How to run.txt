@@ -1,0 +1,1 @@
+python -m src.baselines.tfidf_logreg --eval-csv "data/dico_nli_dev_track1_participant_labeled.csv" --reference-csv "data/dico_nli_dev_track1_reference.csv" --cv-folds 5 --output-dir "results/tfidf_logreg_dev_cv"
