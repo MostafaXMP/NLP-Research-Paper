@@ -1,0 +1,10 @@
+                     precision    recall  f1-score   support
+
+        EQUIVALENCE     0.3600    0.2586    0.3010       174
+ FORWARD_ENTAILMENT     0.3956    0.3789    0.3871       190
+BACKWARD_ENTAILMENT     0.3851    0.3526    0.3681       190
+     NEGATIVE_OTHER     0.1788    0.3019    0.2246       106
+
+           accuracy                         0.3273       660
+          macro avg     0.3299    0.3230    0.3202       660
+       weighted avg     0.3484    0.3273    0.3328       660

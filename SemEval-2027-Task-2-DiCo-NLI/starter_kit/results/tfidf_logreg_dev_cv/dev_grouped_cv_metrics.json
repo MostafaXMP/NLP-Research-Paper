@@ -1,0 +1,12 @@
+{
+  "accuracy": 0.32727272727272727,
+  "weighted_f1": 0.3328356556872095,
+  "macro_f1": 0.32019834757894844,
+  "soft_cons": 0.49458483754512633,
+  "hard_cons": 0.24187725631768953,
+  "reversible_pairs": 277,
+  "soft_consistent_pairs": 137,
+  "hard_consistent_pairs": 67,
+  "missing_reverse_references": 106,
+  "invalid_gold_reversal_pairs": 0
+}
