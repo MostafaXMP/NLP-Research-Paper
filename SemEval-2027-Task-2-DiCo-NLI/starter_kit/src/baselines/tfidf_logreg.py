@@ -61,6 +61,11 @@ REQUIRED_LABELED_COLUMNS = {
 }
 REQUIRED_REFERENCE_COLUMNS = {"instance_id", "reverse_pair_id", "label"}
 
+#==================================================== your path
+DEFAULT_DATA_CSV = Path(
+    r"Your Path Here"
+)
+#===================================================== 
 
 def load_labeled_csv(path: Path) -> pd.DataFrame:
     """Load and validate a participant_labeled CSV."""
@@ -431,67 +436,86 @@ def run_train_dev(
         prefix="dev",
     )
     joblib.dump(model, output_dir / "tfidf_logreg_model.joblib")
-    print(f"Saved trained model to: {output_dir / 'tfidf_logreg_model.joblib'}")
+    print(f"Saved trained model to: parse_args{output_dir / 'tfidf_logreg_model.joblib'}")
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="DiCo-NLI word+character TF-IDF / Logistic Regression baseline"
+        description="DiCo-NLI TF-IDF + Logistic Regression baseline"
     )
+
     parser.add_argument(
         "--eval-csv",
         type=Path,
-        required=True,
-        help="participant_labeled CSV for evaluation (usually the Dev file)",
+        default=DEFAULT_DATA_CSV,
+        help="Labeled CSV for evaluation or grouped cross-validation",
     )
+
     parser.add_argument(
         "--reference-csv",
         type=Path,
-        required=True,
-        help="matching reference CSV; used only for consistency scoring",
+        default=None,
+        help="Reference CSV. If omitted, eval-csv is also used as reference.",
     )
+
     parser.add_argument(
         "--train-csv",
         type=Path,
         default=None,
-        help="optional official Train participant_labeled CSV; if omitted, grouped CV runs on eval-csv",
+        help="Optional Train CSV. If provided, trains on it and evaluates on eval-csv.",
     )
+
     parser.add_argument(
         "--cv-folds",
         type=int,
         default=5,
-        help="number of grouped CV folds in Dev-only prototype mode (default: 5)",
+        help="Number of grouped CV folds (default: 5)",
     )
+
     parser.add_argument(
         "--class-weight",
         choices=["balanced", "none"],
         default="balanced",
-        help="use balanced class weights or no class weighting (default: balanced)",
+        help="Use balanced class weights or no class weighting",
     )
+
     parser.add_argument(
         "--output-dir",
         type=Path,
         default=Path("results/tfidf_logreg"),
-        help="where metrics, predictions and model are saved",
+        help="Where metrics, predictions and model are saved",
     )
+
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
+
     try:
         evaluation_df = load_labeled_csv(args.eval_csv)
-        reference = load_reference_csv(args.reference_csv)
 
+        reference_path = args.reference_csv or args.eval_csv
+        reference = load_reference_csv(reference_path)
+
+        print("\n" + "=" * 60)
+        print("DiCo-NLI TF-IDF + Logistic Regression")
+        print("=" * 60)
+
+        print(f"\nDataset: {args.eval_csv}")
+        print(f"Reference: {reference_path}")
         print(f"Evaluation rows: {len(evaluation_df)}")
         print(f"Unique source pairs: {evaluation_df['pair_id'].nunique()}")
-        print("Evaluation data is loaded; IDs and reverse links are not model features.")
+
+        print(
+            "\nIDs and reverse links are evaluation metadata, "
+            "not model features."
+        )
 
         if args.train_csv is None:
-            print(
-                "\nMODE: Dev-only grouped cross-validation. These are prototype "
-                "estimates, NOT official held-out Dev scores."
-            )
+
+            print("\nMODE: Grouped Cross-Validation")
+
             run_grouped_cv(
                 evaluation_df=evaluation_df,
                 reference=reference,
@@ -499,10 +523,13 @@ def main() -> int:
                 n_splits=args.cv_folds,
                 class_weight=args.class_weight,
             )
+
         else:
             train_df = load_labeled_csv(args.train_csv)
-            print(f"Training rows: {len(train_df)}")
-            print("\nMODE: Train on official Train; evaluate on Dev.")
+
+            print(f"\nTraining rows: {len(train_df)}")
+            print("\nMODE: Train on Train / Evaluate on Dev")
+
             run_train_dev(
                 train_df=train_df,
                 evaluation_df=evaluation_df,
@@ -510,7 +537,9 @@ def main() -> int:
                 output_dir=args.output_dir,
                 class_weight=args.class_weight,
             )
+
         return 0
+
     except (FileNotFoundError, ValueError, RuntimeError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1
@@ -518,3 +547,6 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+
