@@ -1,0 +1,28 @@
+{
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "gpus": [
+    "Tesla T4, 580.178.04",
+    "Tesla T4, 580.178.04"
+  ],
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "tokenizers": "0.23.3",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "sklearn": "1.6.1",
+    "sentencepiece": "0.2.2",
+    "google.protobuf": "7.36.2",
+    "huggingface_hub": "1.33.0"
+  },
+  "code_sha256_16": {
+    "dico_eval.py": "8761667157d47c2b",
+    "dico_train.py": "a6440a2be99545aa"
+  },
+  "models": {
+    "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7",
+    "cross-encoder/nli-deberta-v3-large": "bab4bc7178836f731dcfd18c06ca9def0a137712"
+  },
+  "note": "Model revisions are recorded, not pinned: training loads each checkpoint's current main revision."
+}

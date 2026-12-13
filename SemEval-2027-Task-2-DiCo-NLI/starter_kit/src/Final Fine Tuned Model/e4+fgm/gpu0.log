@@ -1,0 +1,18 @@
+device cuda | model MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli | fit_on train | seeds [44]
+fit rows 3042 | dev rows 660 | test rows 0
+[transformers] You passed `num_labels=4` which is incompatible to the `id2label` map of length `3`.
+Loading weights:   0%|          | 0/394 [00:00<?, ?it/s]Loading weights:  63%|██████▎   | 249/394 [00:00<00:00, 2485.85it/s]Loading weights: 100%|██████████| 394/394 [00:00<00:00, 3214.23it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli
+Key               | Status   |                                                                                         
+------------------+----------+-----------------------------------------------------------------------------------------
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([3, 1024]) vs model:torch.Size([4, 1024])
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([3]) vs model:torch.Size([4])            
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[seed 44] epoch 1/4 loss 0.9920 lr 2.80e-05 (2.0 min) | dev(plain) wF1 0.7901 | SoftCons 0.9206 | HardCons 0.8412 | acc 0.7970 | macroF1 0.7625 | dev(sym) wF1 0.8010 Hard 0.8773
+[seed 44] epoch 2/4 loss 0.5372 lr 1.76e-05 (4.1 min) | dev(plain) wF1 0.8447 | SoftCons 0.9134 | HardCons 0.8736 | acc 0.8485 | macroF1 0.8206 | dev(sym) wF1 0.8408 Hard 0.9025
+[seed 44] epoch 3/4 loss 0.3956 lr 5.35e-06 (6.1 min) | dev(plain) wF1 0.8486 | SoftCons 0.9061 | HardCons 0.8664 | acc 0.8500 | macroF1 0.8268 | dev(sym) wF1 0.8422 Hard 0.8881
+[seed 44] epoch 4/4 loss 0.3492 lr 0.00e+00 (8.1 min) | dev(plain) wF1 0.8534 | SoftCons 0.9061 | HardCons 0.8700 | acc 0.8545 | macroF1 0.8319 | dev(sym) wF1 0.8427 Hard 0.8881
+[seed 44] FINAL plain : wF1 0.8534 | SoftCons 0.9061 | HardCons 0.8700 | acc 0.8545 | macroF1 0.8319
+[seed 44] FINAL symm. : wF1 0.8427 | SoftCons 0.9350 | HardCons 0.8881 | acc 0.8439 | macroF1 0.8185

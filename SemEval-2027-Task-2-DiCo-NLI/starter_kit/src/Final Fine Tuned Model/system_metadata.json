@@ -1,0 +1,22 @@
+{
+  "track": 1,
+  "access_regime": "open-weight",
+  "architecture_family": "encoder-only (DeBERTa-v3-large cross-encoders)",
+  "fine_tuning": true,
+  "ensembling": "yes: 4 seeds per member, probabilities averaged",
+  "prompting": false,
+  "retrieval": false,
+  "commercial_or_api_models": false,
+  "models": [
+    "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "cross-encoder/nli-deberta-v3-large"
+  ],
+  "external_data_use": "public data (via the NLI-pretrained checkpoints)",
+  "external_data_detail": {
+    "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli": "MNLI, FEVER-NLI, ANLI, LingNLI, WANLI",
+    "cross-encoder/nli-deberta-v3-large": "SNLI, MultiNLI"
+  },
+  "task_data": "released final_data train/dev only; final model refit on Train+Dev",
+  "phrasis_used": false,
+  "test_labels_used": false
+}
