@@ -9,7 +9,7 @@ This repository holds the code, configurations, logs and dev-phase submissions b
 
 ---
 
-## 1. Approach in one paragraph
+## 1. Approach 
 
 We fine-tune two NLI-pretrained **DeBERTa-v3-large cross-encoders** on the Track 1 training data. Training uses **reversal augmentation** (every pair is also seen swapped, with the label permuted), a **symmetric-KL consistency loss**, **EMA** weight averaging and **FGM** adversarial embedding perturbation. Eight runs (2 backbones x 4 seeds) are averaged. At inference we use **symmetric ("sym") inference**: the prediction for (a, b) is averaged with the label-swapped prediction for (b, a). **Our official submission uses sym inference.**
 
@@ -121,7 +121,7 @@ The provided `cfg.json` files contain **Kaggle paths** (`/kaggle/input/...`, `/k
 ```bibtex
 @inproceedings{dico2027mostafa_xmp,
   title     = {NLP - 02-24-03403 (mostafa_xmp) at SemEval-2027 Task 2: Reversal-Augmented DeBERTa-v3 Ensembles with Symmetric Inference for Directionally Consistent NLI},
-  author    = {Abdl El Hameed, Mostafa Mohamed and Islam, Sohayl and Yousry, Adham},
+  author    = {Mostafa Mohamed Abdl El Hameed. Sohayl Islam,  and Adham Yousry},
   booktitle = {Proceedings of the 21st International Workshop on Semantic Evaluation (SemEval-2027)},
   year      = {2027},
   note      = {TBD: final venue details}
